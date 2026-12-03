@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="556" viewBox="0 44 900 556" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a9a8a"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect y="44" width="900" height="556" fill="#ffffff"/>
+
+  <!-- Layer 1: Your application -->
+  <rect x="36" y="64" width="828" height="86" rx="12" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2" filter="url(#shadow)"/>
+  <text x="450" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="#1f4e79">Your Application</text>
+  <text x="450" y="124" text-anchor="middle" font-size="14" fill="#1f4e79">You write the business logic: controllers, services, domain classes</text>
+
+  <line x1="450" y1="178" x2="450" y2="154" stroke="#8a9a8a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="462" y="172" font-size="12" font-style="italic" fill="#6b7b6b">uses</text>
+
+  <!-- Layer 2: Ecosystem -->
+  <text x="36" y="196" font-size="14" font-weight="700" fill="#4c7a2a">SPRING ECOSYSTEM — pick only the projects you need</text>
+
+  <g font-size="12" fill="#2d3b2d" text-anchor="middle">
+    <rect x="36"  y="206" width="128" height="92" rx="10" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+    <text x="100" y="236" font-size="14" font-weight="700" fill="#3d6b1f">Spring Boot</text>
+    <text x="100" y="258">Auto-configuration</text>
+    <text x="100" y="274">&amp; fast setup</text>
+
+    <rect x="176" y="206" width="128" height="92" rx="10" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+    <text x="240" y="236" font-size="14" font-weight="700" fill="#3d6b1f">Spring MVC</text>
+    <text x="240" y="258">Web apps</text>
+    <text x="240" y="274">&amp; REST APIs</text>
+
+    <rect x="316" y="206" width="128" height="92" rx="10" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+    <text x="380" y="236" font-size="14" font-weight="700" fill="#3d6b1f">Spring Data</text>
+    <text x="380" y="258">Database access</text>
+    <text x="380" y="274">with less code</text>
+
+    <rect x="456" y="206" width="128" height="92" rx="10" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+    <text x="520" y="236" font-size="14" font-weight="700" fill="#3d6b1f">Spring Security</text>
+    <text x="520" y="258">Authentication</text>
+    <text x="520" y="274">&amp; authorization</text>
+
+    <rect x="596" y="206" width="128" height="92" rx="10" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+    <text x="660" y="236" font-size="14" font-weight="700" fill="#3d6b1f">Spring Cloud</text>
+    <text x="660" y="258">Microservices &amp;</text>
+    <text x="660" y="274">distributed systems</text>
+
+    <rect x="736" y="206" width="128" height="92" rx="10" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+    <text x="800" y="236" font-size="14" font-weight="700" fill="#3d6b1f">Spring AI</text>
+    <text x="800" y="258">AI &amp; LLM</text>
+    <text x="800" y="274">integrations</text>
+  </g>
+
+  <line x1="450" y1="330" x2="450" y2="304" stroke="#8a9a8a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="462" y="323" font-size="12" font-style="italic" fill="#6b7b6b">all built on</text>
+
+  <!-- Layer 3: Spring Core -->
+  <rect x="36" y="336" width="828" height="152" rx="12" fill="#6db33f" filter="url(#shadow)"/>
+  <text x="450" y="370" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Spring Core — the foundation</text>
+  <text x="450" y="394" text-anchor="middle" font-size="14" fill="#f1f8ea">Creates your objects, connects them together and manages their lifecycle</text>
+
+  <g font-size="15" font-weight="700" fill="#3d6b1f" text-anchor="middle">
+    <rect x="66"  y="414" width="190" height="50" rx="25" fill="#ffffff"/>
+    <text x="161" y="444">Inversion of Control</text>
+
+    <rect x="272" y="414" width="200" height="50" rx="25" fill="#ffffff"/>
+    <text x="372" y="444">Dependency Injection</text>
+
+    <rect x="488" y="414" width="130" height="50" rx="25" fill="#ffffff"/>
+    <text x="553" y="444">Beans</text>
+
+    <rect x="634" y="414" width="200" height="50" rx="25" fill="#ffffff"/>
+    <text x="734" y="444">ApplicationContext</text>
+  </g>
+
+  <!-- Layer 4: JVM -->
+  <rect x="36" y="506" width="828" height="56" rx="12" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+  <text x="450" y="540" text-anchor="middle" font-size="17" font-weight="700" fill="#455a64">Java &amp; the JVM</text>
+
+  <text x="450" y="588" text-anchor="middle" font-size="12" fill="#6b7b6b">Spring handles the infrastructure ("plumbing") so you can focus on the business logic at the top.</text>
+</svg>

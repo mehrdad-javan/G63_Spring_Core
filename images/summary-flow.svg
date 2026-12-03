@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="170" fill="#ffffff"/>
+
+  <!-- chevrons: x = 15 + i*145, width 152, height 110 -->
+  <polygon points="15,30 153,30 167,85 153,140 15,140" fill="#d9534f"/>
+  <polygon points="160,30 298,30 312,85 298,140 160,140 174,85" fill="#8bc34a"/>
+  <polygon points="305,30 443,30 457,85 443,140 305,140 319,85" fill="#7cb342"/>
+  <polygon points="450,30 588,30 602,85 588,140 450,140 464,85" fill="#6db33f"/>
+  <polygon points="595,30 733,30 747,85 733,140 595,140 609,85" fill="#5a9e32"/>
+  <polygon points="740,30 878,30 892,85 878,140 740,140 754,85" fill="#4c8a2a"/>
+
+  <g text-anchor="middle" fill="#ffffff">
+    <g font-size="15" font-weight="700">
+      <text x="88"  y="70">Problem</text>
+      <text x="236" y="70">IoC</text>
+      <text x="381" y="70">DI</text>
+      <text x="526" y="70">Container</text>
+      <text x="671" y="70">Beans</text>
+      <text x="816" y="70">Configuration</text>
+    </g>
+    <g font-size="11.5">
+      <text x="88"  y="96">Code calls new</text>
+      <text x="88"  y="113">→ tight coupling</text>
+      <text x="236" y="96">Spring takes</text>
+      <text x="236" y="113">control</text>
+      <text x="381" y="96">Dependencies</text>
+      <text x="381" y="113">are passed in</text>
+      <text x="526" y="96">ApplicationContext</text>
+      <text x="526" y="113">does the work</text>
+      <text x="671" y="96">Objects managed</text>
+      <text x="671" y="113">by Spring</text>
+      <text x="816" y="96">The blueprint:</text>
+      <text x="816" y="113">Java, @, XML</text>
+    </g>
+  </g>
+</svg>

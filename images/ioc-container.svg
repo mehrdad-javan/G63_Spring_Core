@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4c8a2a"/>
+    </marker>
+    <marker id="blueArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a90d9"/>
+    </marker>
+    <marker id="greyArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a5a"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="430" fill="#ffffff"/>
+
+  <!-- ===================== Configuration (the blueprint) ===================== -->
+  <text x="100" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#8a6d1f">THE BLUEPRINT</text>
+  <path d="M30,120 H150 L170,140 V280 H30 Z" fill="#fff8e1" stroke="#c9a227" stroke-width="2" filter="url(#shadow)"/>
+  <path d="M150,120 V140 H170" fill="none" stroke="#c9a227" stroke-width="2"/>
+  <text x="100" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#6b5310">Configuration</text>
+  <g font-size="12" fill="#6b5310">
+    <text x="46" y="196">• Java config</text>
+    <text x="46" y="220">• Annotations</text>
+    <text x="46" y="244">• XML</text>
+  </g>
+  <text x="100" y="268" text-anchor="middle" font-size="11" font-style="italic" fill="#8a6d1f">which beans + how to wire</text>
+
+  <line x1="170" y1="200" x2="198" y2="200" stroke="#8a7a5a" stroke-width="3" marker-end="url(#greyArrow)"/>
+
+  <!-- ===================== Container (the factory) ===================== -->
+  <text x="420" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#3d6b1f">THE FACTORY</text>
+  <rect x="200" y="38" width="440" height="296" rx="14" fill="#e3f2d9" stroke="#4c8a2a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="420" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="#2a4a15">Spring IoC Container</text>
+  <text x="420" y="86" text-anchor="middle" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3d6b1f">ApplicationContext</text>
+
+  <!-- step chevrons -->
+  <g fill="#6db33f">
+    <polygon points="215,100 300,100 310,122 300,144 215,144"/>
+    <polygon points="320,100 405,100 415,122 405,144 320,144 330,122"/>
+    <polygon points="425,100 510,100 520,122 510,144 425,144 435,122"/>
+    <polygon points="530,100 615,100 625,122 615,144 530,144 540,122"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="261" y="118">1</text><text x="261" y="135">Read config</text>
+    <text x="370" y="118">2</text><text x="370" y="135">Create beans</text>
+    <text x="475" y="118">3</text><text x="475" y="135">Inject</text>
+    <text x="580" y="118">4</text><text x="580" y="135">Hand out</text>
+  </g>
+
+  <!-- bean shelf -->
+  <rect x="215" y="160" width="410" height="160" rx="10" fill="#ffffff" fill-opacity="0.6" stroke="#9ccc7c" stroke-dasharray="5 4"/>
+  <text x="420" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#3d6b1f">BEANS: built, wired and ready</text>
+
+  <g text-anchor="middle" font-size="12" fill="#2a4a15">
+    <rect x="225" y="198" width="110" height="54" rx="10" fill="#ffffff" stroke="#6db33f" stroke-width="2"/>
+    <text x="280" y="220">InMemory</text>
+    <text x="280" y="238" font-weight="700">WalletDao</text>
+
+    <rect x="365" y="198" width="110" height="54" rx="10" fill="#ffffff" stroke="#6db33f" stroke-width="2"/>
+    <text x="420" y="220" font-weight="700">WalletService</text>
+    <text x="420" y="238" font-weight="700">Impl</text>
+
+    <rect x="505" y="198" width="110" height="54" rx="10" fill="#ffffff" stroke="#6db33f" stroke-width="2"/>
+    <text x="560" y="220">InMemory</text>
+    <text x="560" y="238" font-weight="700">TransactionDao</text>
+  </g>
+  <g stroke="#4c8a2a" stroke-width="2.5">
+    <line x1="336" y1="225" x2="362" y2="225" marker-end="url(#greenArrow)"/>
+    <line x1="504" y1="225" x2="478" y2="225" marker-end="url(#greenArrow)"/>
+  </g>
+  <text x="420" y="280" text-anchor="middle" font-size="12" fill="#3d6b1f">The DAOs are injected into the service.</text>
+  <text x="420" y="300" text-anchor="middle" font-size="12" fill="#3d6b1f">One shared instance of each bean.</text>
+
+  <!-- ===================== Main (the customer) ===================== -->
+  <text x="800" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#1f4e79">THE CUSTOMER</text>
+  <rect x="720" y="120" width="160" height="160" rx="12" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2" filter="url(#shadow)"/>
+  <text x="800" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#1f4e79">Main</text>
+  <text x="800" y="180" text-anchor="middle" font-size="12" fill="#1f4e79">(your code)</text>
+  <text x="800" y="222" text-anchor="middle" font-size="12" fill="#1f4e79">only uses the</text>
+  <text x="800" y="240" text-anchor="middle" font-size="12" fill="#1f4e79">service to run the</text>
+  <text x="800" y="258" text-anchor="middle" font-size="12" fill="#1f4e79">business logic</text>
+
+  <line x1="718" y1="170" x2="644" y2="170" stroke="#4a90d9" stroke-width="3" marker-end="url(#blueArrow)"/>
+  <text x="681" y="160" text-anchor="middle" font-size="11" font-family="Consolas, Menlo, monospace" font-weight="700" fill="#1f4e79">getBean()</text>
+  <line x1="642" y1="230" x2="716" y2="230" stroke="#4c8a2a" stroke-width="3" marker-end="url(#greenArrow)"/>
+  <text x="680" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#3d6b1f">ready bean</text>
+
+  <!-- ===================== Lifecycle strip ===================== -->
+  <text x="30" y="368" font-size="13" font-weight="700" fill="#2d3b2d">5  BEAN LIFECYCLE <tspan font-weight="400" fill="#6b7b6b">(managed by the container)</tspan></text>
+  <line x1="60" y1="392" x2="850" y2="392" stroke="#9ccc7c" stroke-width="4"/>
+  <g fill="#6db33f">
+    <circle cx="80" cy="392" r="8"/>
+    <circle cx="270" cy="392" r="8"/>
+    <circle cx="460" cy="392" r="8"/>
+    <circle cx="650" cy="392" r="8"/>
+    <circle cx="830" cy="392" r="8" fill="#d9534f"/>
+  </g>
+  <g font-size="12" fill="#2d3b2d" text-anchor="middle">
+    <text x="80" y="418">Container starts</text>
+    <text x="270" y="418">Beans created</text>
+    <text x="460" y="418">Dependencies injected</text>
+    <text x="650" y="418">Beans in use</text>
+    <text x="830" y="418">close(): destroyed</text>
+  </g>
+</svg>

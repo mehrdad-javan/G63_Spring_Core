@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="bricks" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#c98b5e"/>
+      <path d="M0,0 H40 M0,10 H40 M20,0 V10 M0,10 V20 M40,10 V20" stroke="#f3e3d3" stroke-width="1.5"/>
+    </pattern>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="510" fill="#ffffff"/>
+
+  <!-- ===================== LEFT: TIGHT COUPLING ===================== -->
+  <rect x="20" y="20" width="420" height="470" rx="14" fill="#fdf3f2" stroke="#d9534f" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="20" y="20" width="420" height="46" rx="14" fill="#d9534f"/>
+  <rect x="20" y="50" width="420" height="16" fill="#d9534f"/>
+  <text x="230" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">✗  TIGHT COUPLING</text>
+  <text x="230" y="94" text-anchor="middle" font-size="15" fill="#8a1f1b">The lamp is wired straight into the wall</text>
+
+  <!-- wire (drawn first so it disappears into the wall) -->
+  <path d="M70,215 L90,215 C150,215 150,297 220,297 L272,297" fill="none" stroke="#333" stroke-width="4"/>
+  <!-- wall -->
+  <rect x="50" y="115" width="40" height="200" fill="url(#bricks)" stroke="#8d6e52" stroke-width="2"/>
+  <!-- wire fixed into the wall -->
+  <circle cx="90" cy="215" r="7" fill="#d9534f"/>
+  <path d="M84,209 L96,221 M96,209 L84,221" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- lamp -->
+  <rect x="270" y="290" width="70" height="14" rx="4" fill="#555"/>
+  <line x1="305" y1="180" x2="305" y2="290" stroke="#555" stroke-width="5"/>
+  <circle cx="305" cy="192" r="11" fill="#ffe680"/>
+  <polygon points="272,182 338,182 320,135 290,135" fill="#f0b429" stroke="#c98d10" stroke-width="2"/>
+  <text x="305" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#555">Lamp</text>
+
+  <text x="230" y="348" text-anchor="middle" font-size="14" font-weight="700" fill="#b52b27">Want a different lamp?</text>
+  <text x="230" y="368" text-anchor="middle" font-size="14" fill="#b52b27">You must break open the wall and rewire it.</text>
+
+  <!-- code mapping -->
+  <rect x="40" y="386" width="380" height="90" rx="8" fill="#ffffff" stroke="#e0b4b1"/>
+  <g font-size="13" fill="#5a1512">
+    <text x="56" y="408"><tspan font-weight="700">Wall</tspan> = your code (Main)</text>
+    <text x="56" y="426"><tspan font-weight="700">Lamp</tspan> = InMemoryWalletDao</text>
+    <text x="56" y="444"><tspan font-weight="700">Wire</tspan> = <tspan font-family="Consolas, Menlo, monospace">new InMemoryWalletDao()</tspan></text>
+    <text x="56" y="462"><tspan font-weight="700">New lamp</tspan> = edit Main and rebuild</text>
+  </g>
+
+  <!-- ===================== RIGHT: LOOSE COUPLING ===================== -->
+  <rect x="460" y="20" width="420" height="470" rx="14" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="460" y="20" width="420" height="46" rx="14" fill="#6db33f"/>
+  <rect x="460" y="50" width="420" height="16" fill="#6db33f"/>
+  <text x="670" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">✓  LOOSE COUPLING</text>
+  <text x="670" y="94" text-anchor="middle" font-size="15" fill="#3d6b1f">The lamp plugs into a standard socket</text>
+
+  <!-- wall -->
+  <rect x="490" y="115" width="40" height="200" fill="url(#bricks)" stroke="#8d6e52" stroke-width="2"/>
+  <!-- socket -->
+  <rect x="528" y="195" width="20" height="44" rx="4" fill="#ffffff" stroke="#555" stroke-width="2"/>
+  <circle cx="538" cy="208" r="3" fill="#333"/>
+  <circle cx="538" cy="226" r="3" fill="#333"/>
+  <text x="538" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#3d6b1f">socket</text>
+  <!-- plug + cord -->
+  <line x1="548" y1="208" x2="556" y2="208" stroke="#888" stroke-width="3"/>
+  <line x1="548" y1="226" x2="556" y2="226" stroke="#888" stroke-width="3"/>
+  <rect x="556" y="201" width="18" height="32" rx="4" fill="#444"/>
+  <path d="M574,217 C620,217 610,297 660,297 L712,297" fill="none" stroke="#333" stroke-width="4"/>
+
+  <!-- lamp -->
+  <rect x="710" y="290" width="70" height="14" rx="4" fill="#555"/>
+  <line x1="745" y1="180" x2="745" y2="290" stroke="#555" stroke-width="5"/>
+  <circle cx="745" cy="192" r="11" fill="#ffe680"/>
+  <polygon points="712,182 778,182 760,135 730,135" fill="#f0b429" stroke="#c98d10" stroke-width="2"/>
+  <text x="745" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#555">Lamp</text>
+
+  <!-- other devices that also fit -->
+  <g font-size="13" fill="#3d6b1f" text-anchor="middle">
+    <rect x="575" y="320" width="110" height="30" rx="15" fill="#ffffff" stroke="#6db33f" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="630" y="340">Fan  ✓ fits</text>
+    <rect x="700" y="320" width="140" height="30" rx="15" fill="#ffffff" stroke="#6db33f" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="770" y="340">Charger  ✓ fits</text>
+  </g>
+  <text x="670" y="372" text-anchor="middle" font-size="14" fill="#3d6b1f">Unplug one, plug in another. No wall work.</text>
+
+  <!-- code mapping -->
+  <rect x="480" y="386" width="380" height="90" rx="8" fill="#ffffff" stroke="#b9dca0"/>
+  <g font-size="13" fill="#2a4a15">
+    <text x="496" y="408"><tspan font-weight="700">Wall</tspan> = your code</text>
+    <text x="496" y="426"><tspan font-weight="700">Socket</tspan> = WalletDao (interface)</text>
+    <text x="496" y="444"><tspan font-weight="700">Lamp / Fan / Charger</tspan> = InMemory / Jdbc / Fake DAO</text>
+    <text x="496" y="462"><tspan font-weight="700">Spring</tspan> = the one who plugs it in</text>
+  </g>
+</svg>

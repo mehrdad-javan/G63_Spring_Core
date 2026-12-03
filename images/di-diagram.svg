@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4c8a2a"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="400" fill="#ffffff"/>
+
+  <!-- ===================== Container with beans ===================== -->
+  <rect x="20" y="20" width="300" height="280" rx="14" fill="#e3f2d9" stroke="#4c8a2a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="170" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#2a4a15">Spring IoC Container</text>
+  <text x="170" y="70" text-anchor="middle" font-size="12" fill="#3d6b1f">beans ready to be injected</text>
+
+  <rect x="45" y="92" width="250" height="68" rx="10" fill="#ffffff" stroke="#6db33f" stroke-width="2"/>
+  <text x="170" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#2a4a15">InMemoryWalletDao</text>
+  <text x="170" y="142" text-anchor="middle" font-size="12" fill="#3d6b1f">is a  <tspan font-weight="700">WalletDao</tspan></text>
+
+  <rect x="45" y="192" width="250" height="68" rx="10" fill="#ffffff" stroke="#6db33f" stroke-width="2"/>
+  <text x="170" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#2a4a15">InMemoryTransactionDao</text>
+  <text x="170" y="242" text-anchor="middle" font-size="12" fill="#3d6b1f">is a  <tspan font-weight="700">TransactionDao</tspan></text>
+
+  <!-- ===================== Class constructor ===================== -->
+  <rect x="420" y="40" width="460" height="240" rx="12" fill="#f7fafd" stroke="#4a90d9" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="420" y="40" width="460" height="40" rx="12" fill="#4a90d9"/>
+  <rect x="420" y="64" width="460" height="16" fill="#4a90d9"/>
+  <text x="650" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">WalletServiceImpl</text>
+
+  <!-- highlighted parameters -->
+  <rect x="464" y="137" width="168" height="26" rx="5" fill="#fff3c4" stroke="#e0b100"/>
+  <rect x="464" y="171" width="236" height="26" rx="5" fill="#fff3c4" stroke="#e0b100"/>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="14" fill="#1f2d3d">
+    <text x="440" y="120"><tspan fill="#0033b3">public</tspan> WalletServiceImpl(</text>
+    <text x="470" y="155">WalletDao walletDao,</text>
+    <text x="470" y="189">TransactionDao transactionDao) {</text>
+    <text x="470" y="225" fill="#6a737d">this.walletDao = walletDao;</text>
+    <text x="470" y="247" fill="#6a737d">this.transactionDao = transactionDao;</text>
+    <text x="440" y="269">}</text>
+  </g>
+
+  <!-- injection arrows -->
+  <g stroke="#4c8a2a" stroke-width="3">
+    <path d="M295,126 C380,126 400,150 460,150" fill="none" marker-end="url(#greenArrow)"/>
+    <path d="M295,226 C380,226 400,184 460,184" fill="none" marker-end="url(#greenArrow)"/>
+  </g>
+  <text x="372" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#3d6b1f">injects</text>
+  <text x="372" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#3d6b1f">injects</text>
+
+  <!-- ===================== Steps ===================== -->
+  <g font-size="14" fill="#2d3b2d">
+    <circle cx="48" cy="342" r="16" fill="#6db33f"/>
+    <text x="48" y="347" text-anchor="middle" font-weight="700" fill="#ffffff">1</text>
+    <text x="74" y="337" font-weight="700">Reads the constructor</text>
+    <text x="74" y="357">What does the class need?</text>
+
+    <circle cx="338" cy="342" r="16" fill="#6db33f"/>
+    <text x="338" y="347" text-anchor="middle" font-weight="700" fill="#ffffff">2</text>
+    <text x="364" y="337" font-weight="700">Finds a matching bean</text>
+    <text x="364" y="357">by type (the interface)</text>
+
+    <circle cx="628" cy="342" r="16" fill="#6db33f"/>
+    <text x="628" y="347" text-anchor="middle" font-weight="700" fill="#ffffff">3</text>
+    <text x="654" y="337" font-weight="700">Calls the constructor</text>
+    <text x="654" y="357">and passes the beans in</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4c8a2a"/>
+    </marker>
+    <marker id="greyArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9e9e9e"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="370" fill="#ffffff"/>
+
+  <!-- ===================== Java config ===================== -->
+  <rect x="20" y="20" width="270" height="180" rx="12" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="20" y="20" width="270" height="40" rx="12" fill="#6db33f"/>
+  <rect x="20" y="44" width="270" height="16" fill="#6db33f"/>
+  <text x="155" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">JAVA CONFIG  ★</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#1f2d3d">
+    <text x="38" y="86"><tspan fill="#9e880d">@Configuration</tspan></text>
+    <text x="38" y="104">class ModernAppConfig {</text>
+    <text x="52" y="122"><tspan fill="#9e880d">@Bean</tspan> WalletDao walletDao() {</text>
+    <text x="66" y="140">return new InMemoryWalletDao();</text>
+    <text x="52" y="158">} …</text>
+  </g>
+  <text x="155" y="188" text-anchor="middle" font-size="13" font-style="italic" fill="#3d6b1f">You write the <tspan font-weight="700">new</tspan>, Spring calls it</text>
+
+  <!-- ===================== Annotations ===================== -->
+  <rect x="315" y="20" width="270" height="180" rx="12" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="315" y="20" width="270" height="40" rx="12" fill="#4a90d9"/>
+  <rect x="315" y="44" width="270" height="16" fill="#4a90d9"/>
+  <text x="450" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">ANNOTATIONS</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#1f2d3d">
+    <text x="333" y="86"><tspan fill="#9e880d">@Service</tspan></text>
+    <text x="333" y="104">class WalletServiceImpl { … }</text>
+    <text x="333" y="130"><tspan fill="#9e880d">@Repository</tspan></text>
+    <text x="333" y="148">class InMemoryWalletDao { … }</text>
+  </g>
+  <text x="450" y="188" text-anchor="middle" font-size="13" font-style="italic" fill="#1f4e79">Spring <tspan font-weight="700">scans</tspan> and finds your classes</text>
+
+  <!-- ===================== XML ===================== -->
+  <rect x="610" y="20" width="270" height="180" rx="12" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="610" y="20" width="270" height="40" rx="12" fill="#9e9e9e"/>
+  <rect x="610" y="44" width="270" height="16" fill="#9e9e9e"/>
+  <text x="745" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">XML (LEGACY)</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#616161">
+    <text x="628" y="86">&lt;bean id="walletDao"</text>
+    <text x="644" y="104">class="…InMemoryWalletDao"/&gt;</text>
+    <text x="628" y="130">&lt;bean id="walletService"</text>
+    <text x="644" y="148">class="…WalletServiceImpl"&gt;</text>
+    <text x="644" y="166">…</text>
+  </g>
+  <text x="745" y="188" text-anchor="middle" font-size="13" font-style="italic" fill="#616161">Beans listed in an <tspan font-weight="700">XML file</tspan></text>
+
+  <!-- ===================== arrows to container ===================== -->
+  <line x1="155" y1="202" x2="318" y2="252" stroke="#4c8a2a" stroke-width="3" marker-end="url(#greenArrow)"/>
+  <line x1="450" y1="202" x2="450" y2="250" stroke="#4c8a2a" stroke-width="3" marker-end="url(#greenArrow)"/>
+  <line x1="745" y1="202" x2="582" y2="252" stroke="#9e9e9e" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#greyArrow)"/>
+
+  <rect x="250" y="256" width="400" height="64" rx="12" fill="#6db33f" filter="url(#shadow)"/>
+  <text x="450" y="283" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Spring IoC Container</text>
+  <text x="450" y="305" text-anchor="middle" font-size="13" fill="#f1f8ea">same beans · same wiring</text>
+
+  <text x="450" y="352" text-anchor="middle" font-size="13" fill="#6b7b6b">Three ways to write the same blueprint. The result is identical.</text>
+</svg>
