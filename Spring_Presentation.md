@@ -55,7 +55,7 @@ Spring's idea was simple: **write plain Java classes, and let the framework do t
 Think of Spring as a building with four floors:
 
 1. **Java & the JVM: the ground.** Spring is just Java. It runs on the normal JVM, with no special server needed.
-2. **Spring Core: the foundation.** It creates your objects, connects them and manages their lifecycle. Its four key ideas, **IoC, DI, Beans and the ApplicationContext**, are exactly what the rest of this presentation covers.
+2. **Spring Core: the foundation.** It creates your objects, connects them and manages their lifecycle. It is built on four key ideas: **IoC, DI, Beans and the ApplicationContext**.
 3. **Spring Ecosystem: ready-made projects.** Each green tile is a project built on top of Spring Core that solves one kind of problem: web, database, security and so on. You add only the projects you need.
 4. **Your application: the top floor.** This is your business logic. It uses the projects below it and doesn't have to deal with the plumbing.
 
@@ -84,20 +84,16 @@ What the app can do:
 
 The app is split into three layers:
 
-```
-Main  ──uses──▶  WalletService  ──uses──▶  WalletDao        (stores wallets)
-                                └─uses──▶  TransactionDao   (stores transactions)
-```
+![The Wallet App layers from left to right: Main starts the app and uses the WalletService interface, implemented by WalletServiceImpl, which can create a wallet, deposit, withdraw and find a wallet. The service needs two DAOs: the WalletDao interface, implemented by InMemoryWalletDao, and the TransactionDao interface, implemented by InMemoryTransactionDao. Each DAO stores its data in an in-memory HashMap](images/wallet-app-layers.svg)
 
-Each layer is an **interface** with one **implementation**:
-
-| Interface        | Implementation             | Job                                 |
-|------------------|----------------------------|-------------------------------------|
-| `WalletService`  | `WalletServiceImpl`        | Business rules: deposit, withdraw…  |
-| `WalletDao`      | `InMemoryWalletDao`        | Saves and finds wallets             |
-| `TransactionDao` | `InMemoryTransactionDao`   | Saves transactions                  |
+- **Main** starts the app and calls the service.
+- **Service layer:** `WalletService` holds the business rules. It is an **interface**, implemented by `WalletServiceImpl`.
+- **DAO layer:** `WalletDao` and `TransactionDao` save and find data. They are also interfaces, implemented by `InMemoryWalletDao` and `InMemoryTransactionDao`.
+- **Storage:** the data lives in memory, in a `HashMap`.
 
 `WalletServiceImpl` can't work alone. It **needs** a `WalletDao` and a `TransactionDao`. These are its **dependencies**.
+
+> A **dependency** is simply another object that a class needs to do its job. For example, when `WalletServiceImpl` handles a deposit, it doesn't store anything itself: it asks `WalletDao` to find and update the wallet, and `TransactionDao` to record the transaction. Without these two objects, the service can't do its job.
 
 ### The plain Java version
 
@@ -152,7 +148,7 @@ But *someone* still has to call `new InMemoryWalletDao()`, and whoever does that
 
 Think of it like electricity at home:
 
-![Tight vs loose coupling as a lamp: a lamp wired into the wall must be rewired to change it, while a lamp with a plug can be swapped for a fan or charger through a standard socket](images/tight-coupling.svg)
+![Tight vs loose coupling as electricity at home. Tight: a lamp is screwed directly into the wall, so a fan can't be connected without opening the wall; the wall is your class, the lamp its dependency, and wiring it in is new InMemoryWalletDao(). Loose: the lamp plugs into a standard socket, and a fan or a phone charger with the same plug fits too; the socket is an interface like WalletDao, the devices are implementations, and Spring is the one who plugs them in](images/tight-coupling.svg)
 
 **What if our code never had to call `new` for these objects at all?**
 That is exactly what Spring does, using two ideas: **Inversion of Control** and **Dependency Injection**.

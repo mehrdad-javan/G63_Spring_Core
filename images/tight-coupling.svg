@@ -1,92 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <defs>
-    <pattern id="bricks" width="40" height="20" patternUnits="userSpaceOnUse">
-      <rect width="40" height="20" fill="#c98b5e"/>
-      <path d="M0,0 H40 M0,10 H40 M20,0 V10 M0,10 V20 M40,10 V20" stroke="#f3e3d3" stroke-width="1.5"/>
+    <pattern id="bricks" width="36" height="18" patternUnits="userSpaceOnUse">
+      <rect width="36" height="18" fill="#c98b5e"/>
+      <path d="M0,0 H36 M0,9 H36 M18,0 V9 M0,9 V18 M36,9 V18" stroke="#f3e3d3" stroke-width="1.5"/>
     </pattern>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
     </filter>
+    <!-- reusable lamp, drawn around x=0 -->
+    <g id="lamp">
+      <rect x="-30" y="280" width="60" height="12" rx="4" fill="#555"/>
+      <line x1="0" y1="170" x2="0" y2="280" stroke="#555" stroke-width="5"/>
+      <circle cx="0" cy="182" r="10" fill="#ffe680"/>
+      <polygon points="-30,170 30,170 15,125 -15,125" fill="#f0b429" stroke="#c98d10" stroke-width="2"/>
+    </g>
+    <!-- small plug, pins pointing left, drawn at origin -->
+    <g id="plug">
+      <line x1="-6" y1="4" x2="0" y2="4" stroke="#888" stroke-width="3"/>
+      <line x1="-6" y1="14" x2="0" y2="14" stroke="#888" stroke-width="3"/>
+      <rect x="0" y="0" width="14" height="18" rx="3" fill="#444"/>
+    </g>
   </defs>
 
-  <rect width="900" height="510" fill="#ffffff"/>
+  <rect width="900" height="470" fill="#ffffff"/>
 
-  <!-- ===================== LEFT: TIGHT COUPLING ===================== -->
-  <rect x="20" y="20" width="420" height="470" rx="14" fill="#fdf3f2" stroke="#d9534f" stroke-width="2" filter="url(#shadow)"/>
+  <!-- ===================== LEFT: TIGHT ===================== -->
+  <rect x="20" y="20" width="420" height="430" rx="14" fill="#fdf3f2" stroke="#d9534f" stroke-width="2" filter="url(#shadow)"/>
   <rect x="20" y="20" width="420" height="46" rx="14" fill="#d9534f"/>
   <rect x="20" y="50" width="420" height="16" fill="#d9534f"/>
   <text x="230" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">✗  TIGHT COUPLING</text>
-  <text x="230" y="94" text-anchor="middle" font-size="15" fill="#8a1f1b">The lamp is wired straight into the wall</text>
+  <text x="230" y="94" text-anchor="middle" font-size="14" fill="#8a1f1b">The lamp is wired directly into the wall</text>
 
-  <!-- wire (drawn first so it disappears into the wall) -->
-  <path d="M70,215 L90,215 C150,215 150,297 220,297 L272,297" fill="none" stroke="#333" stroke-width="4"/>
-  <!-- wall -->
-  <rect x="50" y="115" width="40" height="200" fill="url(#bricks)" stroke="#8d6e52" stroke-width="2"/>
-  <!-- wire fixed into the wall -->
-  <circle cx="90" cy="215" r="7" fill="#d9534f"/>
-  <path d="M84,209 L96,221 M96,209 L84,221" stroke="#ffffff" stroke-width="2"/>
+  <!-- cable into wall -->
+  <path d="M58,230 C120,230 120,286 180,286" fill="none" stroke="#333" stroke-width="4"/>
+  <rect x="40" y="110" width="36" height="200" fill="url(#bricks)" stroke="#8d6e52" stroke-width="2"/>
+  <circle cx="76" cy="222" r="6" fill="#d9534f"/>
+  <circle cx="76" cy="240" r="6" fill="#d9534f"/>
+  <text x="88" y="212" font-size="11" font-weight="700" fill="#b52b27">screwed in</text>
+  <use href="#lamp" x="210"/>
 
-  <!-- lamp -->
-  <rect x="270" y="290" width="70" height="14" rx="4" fill="#555"/>
-  <line x1="305" y1="180" x2="305" y2="290" stroke="#555" stroke-width="5"/>
-  <circle cx="305" cy="192" r="11" fill="#ffe680"/>
-  <polygon points="272,182 338,182 320,135 290,135" fill="#f0b429" stroke="#c98d10" stroke-width="2"/>
-  <text x="305" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#555">Lamp</text>
+  <!-- tray: fan that can't be connected -->
+  <rect x="290" y="125" width="130" height="165" rx="10" fill="#ffffff" stroke="#c9a5a3" stroke-width="2" stroke-dasharray="6 4"/>
+  <g opacity="0.55">
+    <circle cx="355" cy="180" r="28" fill="none" stroke="#78909c" stroke-width="2.5"/>
+    <ellipse cx="355" cy="164" rx="6" ry="15" fill="#90a4ae"/>
+    <ellipse cx="355" cy="164" rx="6" ry="15" fill="#90a4ae" transform="rotate(120 355 180)"/>
+    <ellipse cx="355" cy="164" rx="6" ry="15" fill="#90a4ae" transform="rotate(240 355 180)"/>
+    <circle cx="355" cy="180" r="4" fill="#546e7a"/>
+    <line x1="355" y1="208" x2="355" y2="238" stroke="#78909c" stroke-width="4"/>
+    <rect x="337" y="238" width="36" height="7" rx="3" fill="#78909c"/>
+  </g>
+  <text x="355" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#546e7a">Fan</text>
+  <text x="355" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#b52b27">✗ can't connect</text>
 
-  <text x="230" y="348" text-anchor="middle" font-size="14" font-weight="700" fill="#b52b27">Want a different lamp?</text>
-  <text x="230" y="368" text-anchor="middle" font-size="14" fill="#b52b27">You must break open the wall and rewire it.</text>
+  <text x="230" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="#b52b27">Want a fan? You must open the wall.</text>
 
-  <!-- code mapping -->
-  <rect x="40" y="386" width="380" height="90" rx="8" fill="#ffffff" stroke="#e0b4b1"/>
+  <rect x="40" y="352" width="380" height="82" rx="8" fill="#ffffff" stroke="#e0b4b1"/>
   <g font-size="13" fill="#5a1512">
-    <text x="56" y="408"><tspan font-weight="700">Wall</tspan> = your code (Main)</text>
-    <text x="56" y="426"><tspan font-weight="700">Lamp</tspan> = InMemoryWalletDao</text>
-    <text x="56" y="444"><tspan font-weight="700">Wire</tspan> = <tspan font-family="Consolas, Menlo, monospace">new InMemoryWalletDao()</tspan></text>
-    <text x="56" y="462"><tspan font-weight="700">New lamp</tspan> = edit Main and rebuild</text>
+    <text x="56" y="376"><tspan font-weight="700">Wall</tspan> = your class</text>
+    <text x="56" y="398"><tspan font-weight="700">Lamp</tspan> = its dependency</text>
+    <text x="56" y="420"><tspan font-weight="700">Wired in</tspan> = <tspan font-family="Consolas, Menlo, monospace">new InMemoryWalletDao()</tspan></text>
   </g>
 
-  <!-- ===================== RIGHT: LOOSE COUPLING ===================== -->
-  <rect x="460" y="20" width="420" height="470" rx="14" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
+  <!-- ===================== RIGHT: LOOSE ===================== -->
+  <rect x="460" y="20" width="420" height="430" rx="14" fill="#f1f8ea" stroke="#6db33f" stroke-width="2" filter="url(#shadow)"/>
   <rect x="460" y="20" width="420" height="46" rx="14" fill="#6db33f"/>
   <rect x="460" y="50" width="420" height="16" fill="#6db33f"/>
   <text x="670" y="50" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">✓  LOOSE COUPLING</text>
-  <text x="670" y="94" text-anchor="middle" font-size="15" fill="#3d6b1f">The lamp plugs into a standard socket</text>
+  <text x="670" y="94" text-anchor="middle" font-size="14" fill="#3d6b1f">The lamp plugs into a standard socket</text>
 
-  <!-- wall -->
-  <rect x="490" y="115" width="40" height="200" fill="url(#bricks)" stroke="#8d6e52" stroke-width="2"/>
+  <rect x="480" y="110" width="36" height="200" fill="url(#bricks)" stroke="#8d6e52" stroke-width="2"/>
   <!-- socket -->
-  <rect x="528" y="195" width="20" height="44" rx="4" fill="#ffffff" stroke="#555" stroke-width="2"/>
-  <circle cx="538" cy="208" r="3" fill="#333"/>
-  <circle cx="538" cy="226" r="3" fill="#333"/>
-  <text x="538" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#3d6b1f">socket</text>
-  <!-- plug + cord -->
-  <line x1="548" y1="208" x2="556" y2="208" stroke="#888" stroke-width="3"/>
-  <line x1="548" y1="226" x2="556" y2="226" stroke="#888" stroke-width="3"/>
-  <rect x="556" y="201" width="18" height="32" rx="4" fill="#444"/>
-  <path d="M574,217 C620,217 610,297 660,297 L712,297" fill="none" stroke="#333" stroke-width="4"/>
+  <rect x="512" y="203" width="26" height="56" rx="6" fill="#ffffff" stroke="#555" stroke-width="2"/>
+  <circle cx="525" cy="220" r="3.5" fill="#333"/>
+  <circle cx="525" cy="242" r="3.5" fill="#333"/>
+  <!-- lamp plug in socket -->
+  <line x1="538" y1="220" x2="545" y2="220" stroke="#888" stroke-width="3"/>
+  <line x1="538" y1="242" x2="545" y2="242" stroke="#888" stroke-width="3"/>
+  <rect x="545" y="210" width="20" height="42" rx="4" fill="#444"/>
+  <path d="M565,231 C600,231 600,286 620,286" fill="none" stroke="#333" stroke-width="4"/>
+  <use href="#lamp" x="650"/>
+  <text x="525" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#3d6b1f">socket</text>
 
-  <!-- lamp -->
-  <rect x="710" y="290" width="70" height="14" rx="4" fill="#555"/>
-  <line x1="745" y1="180" x2="745" y2="290" stroke="#555" stroke-width="5"/>
-  <circle cx="745" cy="192" r="11" fill="#ffe680"/>
-  <polygon points="712,182 778,182 760,135 730,135" fill="#f0b429" stroke="#c98d10" stroke-width="2"/>
-  <text x="745" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#555">Lamp</text>
+  <!-- tray: other devices with the same plug -->
+  <rect x="730" y="125" width="130" height="165" rx="10" fill="#ffffff" stroke="#9ccc7c" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- fan -->
+  <use href="#plug" x="752" y="161"/>
+  <line x1="766" y1="170" x2="790" y2="170" stroke="#333" stroke-width="2"/>
+  <circle cx="808" cy="166" r="18" fill="none" stroke="#546e7a" stroke-width="2"/>
+  <ellipse cx="808" cy="156" rx="4" ry="10" fill="#78909c"/>
+  <ellipse cx="808" cy="156" rx="4" ry="10" fill="#78909c" transform="rotate(120 808 166)"/>
+  <ellipse cx="808" cy="156" rx="4" ry="10" fill="#78909c" transform="rotate(240 808 166)"/>
+  <circle cx="808" cy="166" r="3" fill="#37474f"/>
+  <text x="808" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#37474f">Fan</text>
+  <!-- charger -->
+  <use href="#plug" x="752" y="227"/>
+  <line x1="766" y1="236" x2="798" y2="236" stroke="#333" stroke-width="2"/>
+  <rect x="798" y="220" width="20" height="34" rx="4" fill="#ffffff" stroke="#37474f" stroke-width="2"/>
+  <rect x="802" y="225" width="12" height="20" rx="1" fill="#b3e5fc"/>
+  <text x="808" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#37474f">Charger</text>
+  <text x="795" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="#3d6b1f">✓ same plug, fits too</text>
 
-  <!-- other devices that also fit -->
-  <g font-size="13" fill="#3d6b1f" text-anchor="middle">
-    <rect x="575" y="320" width="110" height="30" rx="15" fill="#ffffff" stroke="#6db33f" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="630" y="340">Fan  ✓ fits</text>
-    <rect x="700" y="320" width="140" height="30" rx="15" fill="#ffffff" stroke="#6db33f" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="770" y="340">Charger  ✓ fits</text>
-  </g>
-  <text x="670" y="372" text-anchor="middle" font-size="14" fill="#3d6b1f">Unplug one, plug in another. No wall work.</text>
+  <text x="670" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="#3d6b1f">Want a fan? Unplug the lamp, plug in the fan.</text>
 
-  <!-- code mapping -->
-  <rect x="480" y="386" width="380" height="90" rx="8" fill="#ffffff" stroke="#b9dca0"/>
+  <rect x="480" y="352" width="380" height="82" rx="8" fill="#ffffff" stroke="#b9dca0"/>
   <g font-size="13" fill="#2a4a15">
-    <text x="496" y="408"><tspan font-weight="700">Wall</tspan> = your code</text>
-    <text x="496" y="426"><tspan font-weight="700">Socket</tspan> = WalletDao (interface)</text>
-    <text x="496" y="444"><tspan font-weight="700">Lamp / Fan / Charger</tspan> = InMemory / Jdbc / Fake DAO</text>
-    <text x="496" y="462"><tspan font-weight="700">Spring</tspan> = the one who plugs it in</text>
+    <text x="496" y="376"><tspan font-weight="700">Socket</tspan> = an interface (<tspan font-family="Consolas, Menlo, monospace">WalletDao</tspan>)</text>
+    <text x="496" y="398"><tspan font-weight="700">Lamp, fan, charger</tspan> = different implementations</text>
+    <text x="496" y="420"><tspan font-weight="700">Spring</tspan> = the one who plugs it in</text>
   </g>
 </svg>

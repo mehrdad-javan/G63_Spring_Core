@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#78909c"/>
+    </marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="370" fill="#ffffff"/>
+
+  <!-- ===================== Column backgrounds ===================== -->
+  <rect x="20"  y="20" width="160" height="300" rx="12" fill="#f4f6f8"/>
+  <rect x="210" y="20" width="300" height="300" rx="12" fill="#f1f8ea"/>
+  <rect x="530" y="20" width="220" height="300" rx="12" fill="#f8f0fa"/>
+  <rect x="770" y="20" width="120" height="300" rx="12" fill="#f4f6f8"/>
+
+  <!-- headers -->
+  <g text-anchor="middle" font-size="14" font-weight="700">
+    <text x="100" y="46" fill="#37474f">ENTRY POINT</text>
+    <text x="360" y="46" fill="#3d6b1f">SERVICE LAYER</text>
+    <text x="640" y="46" fill="#6a1b9a">DAO LAYER</text>
+    <text x="830" y="46" fill="#37474f">STORAGE</text>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#6b7b6b">
+    <text x="100" y="66">starts the app</text>
+    <text x="360" y="66">business rules</text>
+    <text x="640" y="66">saves and finds data</text>
+    <text x="830" y="66">in memory</text>
+  </g>
+
+  <!-- ===================== Main ===================== -->
+  <rect x="40" y="150" width="120" height="80" rx="10" fill="#e8f1fb" stroke="#4a90d9" stroke-width="2" filter="url(#shadow)"/>
+  <text x="100" y="186" text-anchor="middle" font-size="18" font-weight="700" fill="#1f4e79">Main</text>
+  <text x="100" y="208" text-anchor="middle" font-size="12" fill="#1f4e79">runs the app</text>
+
+  <!-- ===================== Service ===================== -->
+  <rect x="230" y="104" width="260" height="172" rx="10" fill="#ffffff" stroke="#6db33f" stroke-width="2.5" filter="url(#shadow)"/>
+  <text x="360" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#4c8a2a">«interface»</text>
+  <text x="360" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#2a4a15">WalletService</text>
+  <text x="360" y="170" text-anchor="middle" font-size="12" fill="#4c7a2a">implemented by <tspan font-weight="700">WalletServiceImpl</tspan></text>
+  <line x1="245" y1="184" x2="475" y2="184" stroke="#cfe5bf" stroke-width="1.5"/>
+  <g fill="#f1f8ea" stroke="#9ccc7c" stroke-width="1.5">
+    <rect x="248" y="196" width="108" height="28" rx="14"/>
+    <rect x="364" y="196" width="108" height="28" rx="14"/>
+    <rect x="248" y="234" width="108" height="28" rx="14"/>
+    <rect x="364" y="234" width="108" height="28" rx="14"/>
+  </g>
+  <g text-anchor="middle" font-size="13" font-weight="700" fill="#2a4a15">
+    <text x="302" y="214">create wallet</text>
+    <text x="418" y="214">deposit</text>
+    <text x="302" y="252">withdraw</text>
+    <text x="418" y="252">find wallet</text>
+  </g>
+
+  <!-- ===================== DAOs ===================== -->
+  <g fill="#ffffff" stroke="#8e24aa" stroke-width="2.5" filter="url(#shadow)">
+    <rect x="545" y="96"  width="190" height="80" rx="10"/>
+    <rect x="545" y="206" width="190" height="80" rx="10"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="640" y="116" font-size="11" font-style="italic" fill="#8e24aa">«interface»</text>
+    <text x="640" y="138" font-size="16" font-weight="700" fill="#4a148c">WalletDao</text>
+    <text x="640" y="160" font-size="12" fill="#6a3d8a">InMemoryWalletDao</text>
+
+    <text x="640" y="226" font-size="11" font-style="italic" fill="#8e24aa">«interface»</text>
+    <text x="640" y="248" font-size="16" font-weight="700" fill="#4a148c">TransactionDao</text>
+    <text x="640" y="270" font-size="12" fill="#6a3d8a">InMemoryTransactionDao</text>
+  </g>
+
+  <!-- ===================== Storage ===================== -->
+  <g fill="#eceff1" stroke="#90a4ae" stroke-width="2">
+    <rect x="785" y="111" width="90" height="50" rx="8"/>
+    <rect x="785" y="221" width="90" height="50" rx="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="830" y="134" font-size="13" font-weight="700" fill="#455a64">wallets</text>
+    <text x="830" y="151" font-size="11" fill="#78909c">HashMap</text>
+    <text x="830" y="244" font-size="13" font-weight="700" fill="#455a64">transactions</text>
+    <text x="830" y="261" font-size="11" fill="#78909c">HashMap</text>
+  </g>
+
+  <!-- ===================== Arrows ===================== -->
+  <line x1="162" y1="190" x2="226" y2="190" stroke="#78909c" stroke-width="2.5" marker-end="url(#grey)"/>
+  <text x="194" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#546e7a">uses</text>
+
+  <g stroke="#ef6c00" stroke-width="3">
+    <line x1="492" y1="160" x2="541" y2="137" marker-end="url(#orange)"/>
+    <line x1="492" y1="222" x2="541" y2="245" marker-end="url(#orange)"/>
+  </g>
+  <g text-anchor="middle" font-size="12" font-weight="700" fill="#ef6c00">
+    <text x="516" y="132">needs</text>
+    <text x="516" y="262">needs</text>
+  </g>
+
+  <g stroke="#78909c" stroke-width="2">
+    <line x1="737" y1="136" x2="781" y2="136" marker-end="url(#grey)"/>
+    <line x1="737" y1="246" x2="781" y2="246" marker-end="url(#grey)"/>
+  </g>
+
+  <!-- ===================== Legend ===================== -->
+  <line x1="250" y1="346" x2="286" y2="346" stroke="#ef6c00" stroke-width="3" marker-end="url(#orange)"/>
+  <text x="296" y="351" font-size="13" fill="#37474f"><tspan font-weight="700" fill="#ef6c00">needs</tspan> = a <tspan font-weight="700">dependency</tspan>: the service can't work without it</text>
+</svg>
