@@ -1,11 +1,13 @@
 package se.lexicon.wallet.dao.impl;
 
+import org.springframework.stereotype.Repository;
 import se.lexicon.wallet.dao.TransactionDao;
 import se.lexicon.wallet.model.Transaction;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
 public class InMemoryTransactionDao implements TransactionDao {
 
     public Map<String, Transaction> storage = new HashMap<>();

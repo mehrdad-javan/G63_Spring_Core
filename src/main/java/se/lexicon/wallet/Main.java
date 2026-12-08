@@ -1,5 +1,8 @@
 package se.lexicon.wallet;
 
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import se.lexicon.wallet.config.AnnotationAppConfig;
 import se.lexicon.wallet.dao.TransactionDao;
 import se.lexicon.wallet.dao.WalletDao;
 import se.lexicon.wallet.dao.impl.InMemoryTransactionDao;
@@ -13,12 +16,9 @@ import java.math.BigDecimal;
 public class Main {
     static void main() {
 
-        // Initialize DAOs
-        WalletDao walletDao = new InMemoryWalletDao();
-        TransactionDao transactionDao = new InMemoryTransactionDao();
 
-        // Initialize Service and inject DAOs = tightly coupled
-        WalletService walletService = new WalletServiceImpl(walletDao, transactionDao);
+        ApplicationContext context = new AnnotationConfigApplicationContext(AnnotationAppConfig.class);
+        WalletService walletService = context.getBean(WalletServiceImpl.class);
 
         // Initialize Wallet.
         Wallet walletData = new Wallet(new BigDecimal("500.00"));

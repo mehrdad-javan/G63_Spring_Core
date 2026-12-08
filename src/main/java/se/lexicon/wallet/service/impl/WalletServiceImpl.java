@@ -1,5 +1,8 @@
 package se.lexicon.wallet.service.impl;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import se.lexicon.wallet.config.WalletLimitConfig;
 import se.lexicon.wallet.dao.TransactionDao;
 import se.lexicon.wallet.dao.WalletDao;
 import se.lexicon.wallet.model.Transaction;
@@ -9,14 +12,17 @@ import se.lexicon.wallet.service.WalletService;
 
 import java.math.BigDecimal;
 
+@Service
 public class WalletServiceImpl implements WalletService {
     private WalletDao walletDao;
     private TransactionDao transactionDao;
+    private WalletLimitConfig walletLimitConfig;
 
-
-    public WalletServiceImpl(WalletDao walletDao, TransactionDao transactionDao) {
+    // @Autowired
+    public WalletServiceImpl(WalletDao walletDao, TransactionDao transactionDao, WalletLimitConfig walletLimitConfig) {
         this.walletDao = walletDao;
         this.transactionDao = transactionDao;
+        this.walletLimitConfig = walletLimitConfig;
     }
 
 
@@ -37,6 +43,9 @@ public class WalletServiceImpl implements WalletService {
         Wallet wallet = walletDao.findById(walletId)
                 .orElseThrow(() -> new IllegalArgumentException(walletId));
 
+        if (amount.compareTo(walletLimitConfig.getMaximumDeposit()) > 0) {
+            throw new IllegalArgumentException("Deposit amount exceeds maximum limit.");
+        }
 
         wallet.deposit(amount);
         walletDao.update(wallet);
