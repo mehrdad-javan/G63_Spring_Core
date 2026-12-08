@@ -3,6 +3,7 @@ package se.lexicon.wallet;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import se.lexicon.wallet.config.AnnotationAppConfig;
+import se.lexicon.wallet.config.JavaAppConfig;
 import se.lexicon.wallet.dao.TransactionDao;
 import se.lexicon.wallet.dao.WalletDao;
 import se.lexicon.wallet.dao.impl.InMemoryTransactionDao;
@@ -17,7 +18,8 @@ public class Main {
     static void main() {
 
 
-        ApplicationContext context = new AnnotationConfigApplicationContext(AnnotationAppConfig.class);
+        //ApplicationContext context = new AnnotationConfigApplicationContext(AnnotationAppConfig.class);
+        ApplicationContext context = new AnnotationConfigApplicationContext(JavaAppConfig.class);
         WalletService walletService = context.getBean(WalletServiceImpl.class);
 
         // Initialize Wallet.
